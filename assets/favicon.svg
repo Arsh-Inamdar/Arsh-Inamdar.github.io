@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="favicon-ai" x1="7" y1="54" x2="57" y2="12" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#18BCEB"/>
+      <stop offset=".52" stop-color="#2EDDBA"/>
+      <stop offset="1" stop-color="#8AED69"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="10" fill="#09131A" stroke="#23434A"/>
+  <path d="M5 53 18 13h14l14 40H34l-4-11H19l-4 11H5Z" fill="url(#favicon-ai)"/>
+  <path d="m20 35 5-15 5 15H20Z" fill="#09131A"/>
+  <path d="M47 13h12v40H47z" fill="url(#favicon-ai)"/>
+</svg>

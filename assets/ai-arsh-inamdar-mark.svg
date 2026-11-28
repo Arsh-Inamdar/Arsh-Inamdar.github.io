@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 72" fill="none" role="img" aria-labelledby="title">
+  <title id="title">AI monogram for Arsh Inamdar</title>
+  <defs>
+    <linearGradient id="ai-gradient" x1="4" y1="64" x2="97" y2="8" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#18BCEB"/>
+      <stop offset=".52" stop-color="#2EDDBA"/>
+      <stop offset="1" stop-color="#8AED69"/>
+    </linearGradient>
+  </defs>
+  <path d="M4 64 24 8h22l20 56H48l-5-15H27l-5 15H4Z" fill="url(#ai-gradient)"/>
+  <path d="m28 41 7-19 7 19H28Z" fill="#081015"/>
+  <path d="M79 8h18v56H79z" fill="url(#ai-gradient)"/>
+</svg>
