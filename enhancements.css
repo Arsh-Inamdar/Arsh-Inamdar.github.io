@@ -1038,3 +1038,26 @@ body.page-leaving { animation: pageOut .22s ease both }
   .about-intro h1 { font-size:clamp(42px,11.2vw,48px); }
 }
 .about-intro h1 { line-height:1.04; }
+
+/* Homepage headline and portrait polish: the soft halo stays behind a still, clear photo. */
+.hero-identity { grid-template-columns:minmax(0,1fr) clamp(148px,11vw,166px); gap:clamp(10px,1.4vw,18px); }
+.hero-identity .hero-title { font-size:clamp(66px,6.6vw,98px); }
+.hero-portrait-orbit { width:clamp(148px,11vw,166px); isolation:isolate; overflow:visible; perspective:none; transform:none; transform-style:flat; transition:none; animation:none; }
+.hero-identity .hero-portrait { position:relative; z-index:1; width:100%; height:100%; border:1px solid rgba(104,242,223,.4); border-radius:50%; object-fit:cover; object-position:center; box-shadow:0 14px 38px rgba(0,0,0,.3),0 0 22px rgba(104,242,223,.08); transform:none; animation:none; }
+.hero-portrait-orbit::before { position:absolute; z-index:0; inset:-27%; border:0; border-radius:50%; background:radial-gradient(circle,rgba(104,242,223,.2) 0%,rgba(42,177,169,.11) 34%,rgba(12,91,94,.045) 55%,transparent 73%); content:""; filter:blur(14px); opacity:.62; pointer-events:none; transform:none; animation:portraitHalo 8s ease-in-out infinite; }
+.hero-portrait-orbit::after { display:none; content:none; }
+.portrait-orbit-dot { display:none !important; }
+@keyframes portraitHalo { 0%,100% { transform:scale(.9); opacity:.44; } 50% { transform:scale(1.08); opacity:.78; } }
+@media(max-width:760px) {
+  .hero-identity { grid-template-columns:minmax(0,1fr) clamp(110px,15vw,128px); }
+  .hero-portrait-orbit { width:clamp(110px,15vw,128px); }
+  .hero-portrait-orbit::before { filter:blur(12px); }
+}
+@media(max-width:420px) {
+  .hero-identity { grid-template-columns:minmax(0,1fr) clamp(100px,28vw,114px); }
+  .hero-identity .hero-title { font-size:clamp(48px,14.7vw,60px); }
+  .hero-portrait-orbit { width:clamp(100px,28vw,114px); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-portrait-orbit::before { animation:none; }
+}
