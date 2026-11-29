@@ -1061,3 +1061,14 @@ body.page-leaving { animation: pageOut .22s ease both }
 @media(prefers-reduced-motion:reduce) {
   .hero-portrait-orbit::before { animation:none; }
 }
+
+/* Animated portrait backlight: pulsing color and a slow diagonal sweep stay behind the photo. */
+.hero-portrait-orbit { isolation:isolate; }
+.hero-portrait-orbit::before { position:absolute; z-index:0; inset:-38%; border:0; border-radius:50%; background:radial-gradient(ellipse at 43% 46%,rgba(104,242,223,.34) 0%,rgba(73,211,209,.2) 30%,rgba(61,135,208,.1) 49%,transparent 72%),radial-gradient(ellipse at 58% 68%,rgba(163,120,255,.12) 0%,transparent 64%); content:""; filter:blur(20px); opacity:.7; pointer-events:none; animation:portraitGlow 6.4s ease-in-out infinite; }
+.hero-portrait-orbit::after { display:block; position:absolute; z-index:0; inset:18% -28%; border:0; border-radius:50%; background:linear-gradient(112deg,transparent 7%,rgba(104,242,223,.24) 43%,rgba(87,161,255,.18) 56%,transparent 92%); content:""; filter:blur(19px); opacity:.52; pointer-events:none; animation:portraitSweep 7.2s ease-in-out infinite; }
+.hero-identity .hero-portrait { z-index:1; }
+@keyframes portraitGlow { 0%,100% { transform:scale(.86); opacity:.46; } 50% { transform:scale(1.14); opacity:.92; } }
+@keyframes portraitSweep { 0%,100% { transform:translate3d(-9px,3px,0) rotate(-17deg) scale(.9); opacity:.34; } 50% { transform:translate3d(9px,-3px,0) rotate(-17deg) scale(1.08); opacity:.72; } }
+@media(prefers-reduced-motion:reduce) {
+  .hero-portrait-orbit::before, .hero-portrait-orbit::after { animation:none; }
+}
